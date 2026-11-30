@@ -1,0 +1,96 @@
+from collections import deque
+
+graph_with_unweighted_AdjacencyList = {
+    "A": ["D", "E", "C"],
+    "B": ["C", "F"],
+    "C": ["A", "E", "G", "B", "F"],
+    "D": ["A"],
+    "E": ["A", "C"],
+    "F": ["C", "B"],
+    "G": ["C"]
+}
+
+graph_with_unweighted_AdjacencyMatrix = [
+    [0, 0, 1, 1, 1, 0, 0],
+    [0, 0, 1, 0, 0, 1, 0],
+    [1, 1, 0, 0, 1, 1, 1],
+    [1, 0, 0, 0, 0, 0, 0],
+    [1, 0, 1, 0, 0, 0, 0],
+    [0, 1, 1, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0]
+]
+
+graph_with_unweighted_edgeList = [
+    ["A", "D"],
+    ["A", "E"],
+    ["A", "C"],
+    ["C", "E"],
+    ["C", "G"],
+    ["C", "B"],
+    ["C", "F"],
+    ["B", "F"]
+]
+
+vertices = ["A", "B", "C", "D", "E", "F", "G"]
+
+
+
+graph_with_weighted_AdjacencyList = {
+    "A": [("D", 3), ("E", 3), ("C", 3)],
+    "B": [("C", 3), ("F", 2)],
+    "C": [("A", 3), ("E", 4), ("G", 5), ("B", 3), ("F", 4)],
+    "D": [("A", 3)],
+    "E": [("A", 3), ("C", 4)],
+    "F": [("C", 4), ("B", 2)],
+    "G": [("C", 5)]
+}
+
+
+
+graph_with_weighted_AdjacencyMatrix = [
+    
+    [0, 0, 3, 3, 3, 0, 0],
+    [0, 0, 3, 0, 0, 2, 0],
+    [3, 3, 0, 1, 4, 4, 5],
+    [3, 0, 0, 0, 0, 0, 0],
+    [3, 0, 4, 0, 0, 0, 0],
+    [0, 2, 4, 0, 0, 0, 0],
+    [0, 0, 5, 0, 0, 0, 0]
+]
+
+graph_with_weighted_edgeList = [
+    ["A", "D", 3],
+    ["A", "E", 3],
+    ["A", "C", 3],
+    ["C", "E", 4],
+    ["C", "G", 5],
+    ["C", "B", 3],
+    ["C", "F", 4],
+    ["B", "F", 2]
+]
+
+
+
+
+def BFS(graph, start, destnation):
+    queue = deque()
+    visited = []
+    queue.append(start)
+    visited.append(start)
+    if (destnation) in visited:
+        return visited
+    while queue:
+        node = queue.popleft()
+        if node not in visited:
+            visited.append(node)
+        neighbors = graph[node]
+        for neighbor in neighbors:
+            if neighbor not in visited:
+                queue.append(neighbor)
+                visited.append(neighbor)
+                if neighbor == destnation:
+                    return visited
+    return visited
+
+
+print(BFS(graph_with_unweighted_AdjacencyList, "D", "G"))
