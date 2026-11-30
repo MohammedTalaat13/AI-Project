@@ -1,6 +1,6 @@
 # Implement Graph and Graph Search Algorithms
 
-## I used three methods to represent the stthis graph structure
+## I used three methods to represent this graph structure
 ![Unweighted Graph Image](./images/unweighted_graph.jpg)<br>
 ***Picture1: Unweighted Graph*** <br><br><br>
 ![Weighted Graph Image](./images/weighted_graph.jpg)<br>
