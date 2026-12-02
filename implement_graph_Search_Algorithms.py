@@ -1,3 +1,4 @@
+from collections import deque
 # Implement Graphs Structure with adjacentList
 
 graphs = {
@@ -99,7 +100,7 @@ def DFS(graph, start, destnation):
                 break
     return visited
 
-print(BFS(graph["2"], "A", "E"))
-print(DFS(graph["2"], "A", "F"))
+print(BFS(graphs["2"], "A", "E"))
+print(DFS(graphs["2"], "A", "F"))
 
 
