@@ -1,14 +1,11 @@
 # Implement Graph and Graph Search Algorithms
 
 ## I used three methods to represent this graph structure
-![Unweighted Graph Image](./images/unweighted_graph.jpg)<br>
-***Picture1: Unweighted Graph*** <br><br><br>
+![Unweighted Graph 1 Image](./images/unweighted_graph.jpg)<br>
+***Picture1: Unweighted Graph-1*** <br><br><br>
 ![Weighted Graph Image](./images/weighted_graph.jpg)<br>
-***Picture2: Weighted Graph***
-![Unweighted Graph 2 Image](./images/unweighted_graph-2.jpg)<br>
-***Picture3: Unweighted Graph***
-![Unweighted Graph 3 Image](./images/unweighted_graph-3.jpg)<br>
-***Picture3: Unweighted Graph***
+***Picture2: Weighted Graph*** <br>
+
 ### 1.*Graph by AdjacencyList*
 
 
@@ -95,28 +92,3 @@ graph_with_weighted_edgeList = [
 
 ```
 
-## Implement Graph Search Algorithms
-
-### 1. *BFS (Breadth-First Search)*
-
-```Python
-def BFS(graph, start, destnation):
-    queue = deque()
-    visited = []
-    queue.append(start)
-    visited.append(start)
-    if (destnation) in visited:
-        return visited
-    while queue:
-        node = queue.popleft()
-        if node not in visited:
-            visited.append(node)
-        neighbors = graph[node]
-        for neighbor in neighbors:
-            if neighbor not in visited:
-                queue.append(neighbor)
-                visited.append(neighbor)
-                if neighbor == destnation:
-                    return visited
-    return visited
-```
